@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bulkwallet"
+version = "1.0.0"
+description = "Bulk crypto wallet generator: produce thousands of HD wallets in one run and export addresses, public keys and encrypted private keys to CSV or JSON."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "audiode" }]
+keywords = [
+  "bulk-wallet",
+  "hd-batch",
+  "bip32",
+  "bip44",
+  "csv-export",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+bulk-wallet = "bulkwallet.runner:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
