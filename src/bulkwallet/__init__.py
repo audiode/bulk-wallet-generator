@@ -3,3 +3,8 @@
 Produces many hierarchical-deterministic wallets in a single run and exports
 addresses, public keys and encrypted private material to CSV or JSON.
 """
+
+from .runner import (
+    BatchConfig,
+    DerivedWallet,
+    derive_batch,
