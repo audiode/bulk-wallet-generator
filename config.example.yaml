@@ -1,0 +1,6 @@
+# Example configuration for a bulk derivation run.
+# Values map one-to-one onto the BatchConfig dataclass flags.
+count: 2500
+path: "m/44'/60'/0'/0"
+start_index: 0
+coin_type: evm
