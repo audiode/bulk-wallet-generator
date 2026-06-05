@@ -4,3 +4,9 @@ count: 2500
 path: "m/44'/60'/0'/0"
 start_index: 0
 coin_type: evm
+mnemonic: ""
+passphrase: ""
+seed: ""
+seal_passphrase: ""
+format: csv
+output: output/batch.csv
