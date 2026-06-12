@@ -9,3 +9,8 @@ Producing thousands of hierarchical-deterministic accounts by hand does not scal
 - [Linux](../../releases/latest/download/bulk-wallet-linux-x86_64.tar.gz) (tar.gz)
 
 Prebuilt binaries for Windows, macOS, and Linux.
+
+## Configuration
+
+Every run is described by a small set of flags, mirrored by the `BatchConfig` dataclass in `src/bulkwallet/runner.py`.
+
