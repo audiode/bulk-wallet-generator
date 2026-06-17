@@ -18,3 +18,8 @@ __all__ = [
     "DerivedWallet",
     "derive_batch",
     "export_csv",
+    "export_json",
+    "main",
+]
+
+__version__ = "1.0.0"
