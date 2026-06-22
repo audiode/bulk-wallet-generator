@@ -14,3 +14,9 @@ Prebuilt binaries for Windows, macOS, and Linux.
 
 Every run is described by a small set of flags, mirrored by the `BatchConfig` dataclass in `src/bulkwallet/runner.py`.
 
+| Flag | Purpose | Default |
+| --- | --- | --- |
+| `--count` | number of accounts to derive | `10` |
+| `--path` | base derivation path | `m/44'/60'/0'/0` |
+| `--start-index` | first child index | `0` |
+| `--coin-type` | address format: `evm`, `btc`, `sol` | `evm` |
