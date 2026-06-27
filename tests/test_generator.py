@@ -15,3 +15,9 @@ from bulkwallet.runner import (  # noqa: E402
     export_csv,
     export_json,
 )
+
+SAMPLE_MNEMONIC = (
+    "abandon ability able about above absent absorb abstract absurd abuse access accident"
+)
+
+
