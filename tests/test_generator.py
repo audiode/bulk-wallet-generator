@@ -21,3 +21,8 @@ SAMPLE_MNEMONIC = (
 )
 
 
+class DerivationTests(unittest.TestCase):
+    def test_derivation_is_deterministic(self) -> None:
+        config = BatchConfig(count=3, mnemonic=SAMPLE_MNEMONIC, coin_type="evm")
+        first = derive_batch(config)
+        second = derive_batch(config)
