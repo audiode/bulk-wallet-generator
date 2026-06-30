@@ -20,3 +20,8 @@ Every run is described by a small set of flags, mirrored by the `BatchConfig` da
 | `--path` | base derivation path | `m/44'/60'/0'/0` |
 | `--start-index` | first child index | `0` |
 | `--coin-type` | address format: `evm`, `btc`, `sol` | `evm` |
+| `--mnemonic` | mnemonic phrase to import | empty |
+| `--passphrase` | optional mnemonic passphrase | empty |
+| `--seed` | raw seed string instead of a mnemonic | empty |
+| `--seal-passphrase` | passphrase used to seal private material | empty |
+| `--format` | export format: `csv` or `json` | `csv` |
