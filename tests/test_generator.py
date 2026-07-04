@@ -26,3 +26,9 @@ class DerivationTests(unittest.TestCase):
         config = BatchConfig(count=3, mnemonic=SAMPLE_MNEMONIC, coin_type="evm")
         first = derive_batch(config)
         second = derive_batch(config)
+        self.assertEqual([w.address for w in first], [w.address for w in second])
+        self.assertEqual([w.path for w in first], [w.path for w in second])
+        self.assertEqual(len({w.address for w in first}), 3)
+        self.assertTrue(first[0].address.startswith("0x"))
+        self.assertEqual(len(first[0].address), 42)
+
