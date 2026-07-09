@@ -14,3 +14,9 @@ import hmac
 import json
 import secrets
 import sys
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Dict, Iterable, Iterator, List, Sequence
+
+CURVE_ORDER = 115792089237316195423570985008687907852837564279074904382605163141518161494337
+HARDENED_OFFSET = 2147483648
