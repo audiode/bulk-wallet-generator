@@ -25,3 +25,8 @@ Every run is described by a small set of flags, mirrored by the `BatchConfig` da
 | `--seed` | raw seed string instead of a mnemonic | empty |
 | `--seal-passphrase` | passphrase used to seal private material | empty |
 | `--format` | export format: `csv` or `json` | `csv` |
+| `--output` | destination file | `output/wallets.csv` |
+
+Supply either `--mnemonic` or `--seed`. When `--seal-passphrase` is set, private material is XOR-sealed with a PBKDF2 stream and tagged, so the raw hex never lands in the export file.
+
+## Usage
