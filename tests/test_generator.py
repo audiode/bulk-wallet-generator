@@ -32,3 +32,9 @@ class DerivationTests(unittest.TestCase):
         self.assertTrue(first[0].address.startswith("0x"))
         self.assertEqual(len(first[0].address), 42)
 
+    def test_sealed_private_key_hides_raw_hex(self) -> None:
+        config = BatchConfig(
+            count=2,
+            mnemonic=SAMPLE_MNEMONIC,
+            seal_passphrase="batch-export",
+        )
