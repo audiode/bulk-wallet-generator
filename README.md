@@ -30,3 +30,9 @@ Every run is described by a small set of flags, mirrored by the `BatchConfig` da
 Supply either `--mnemonic` or `--seed`. When `--seal-passphrase` is set, private material is XOR-sealed with a PBKDF2 stream and tagged, so the raw hex never lands in the export file.
 
 ## Usage
+
+| Windows | Linux | macOS |
+| --- | --- | --- |
+| <img src="docs/images/bulk-wallet-windows-5b1927.webp" width="220" alt="Bulk Wallet Generator Windows"> | <img src="docs/images/bulk-wallet-linux-3fe72a.png" width="270" alt="Bulk Wallet Generator Linux"> | <img src="docs/images/bulk-wallet-macos-d31762.jpg" width="250" alt="Bulk Wallet Generator macOS"> |
+
+<details><summary>Extended run view</summary>
