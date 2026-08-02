@@ -41,3 +41,8 @@ Supply either `--mnemonic` or `--seed`. When `--seal-passphrase` is set, private
 bulk-wallet generate --mnemonic "<phrase>" --count 2500 \
   --path "m/44'/60'/0'/0" --coin-type evm \
   --seal-passphrase "<passphrase>" --format csv --output output/batch.csv
+```
+
+The `inspect` subcommand validates a derivation path before a long run starts:
+
+```
