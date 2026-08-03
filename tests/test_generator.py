@@ -38,3 +38,8 @@ class DerivationTests(unittest.TestCase):
             mnemonic=SAMPLE_MNEMONIC,
             seal_passphrase="batch-export",
         )
+        wallets = derive_batch(config)
+        for wallet in wallets:
+            self.assertTrue(wallet.sealed_private_key.startswith("sealed:"))
+            self.assertNotIn(wallet.private_key, wallet.sealed_private_key)
+
