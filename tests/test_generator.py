@@ -43,3 +43,9 @@ class DerivationTests(unittest.TestCase):
             self.assertTrue(wallet.sealed_private_key.startswith("sealed:"))
             self.assertNotIn(wallet.private_key, wallet.sealed_private_key)
 
+    def test_exports_round_trip(self) -> None:
+        wallets = derive_batch(BatchConfig(count=4, mnemonic=SAMPLE_MNEMONIC))
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            csv_path = export_csv(wallets, base / "wallets.csv")
+            json_path = export_json(wallets, base / "wallets.json")
