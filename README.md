@@ -46,3 +46,9 @@ bulk-wallet generate --mnemonic "<phrase>" --count 2500 \
 The `inspect` subcommand validates a derivation path before a long run starts:
 
 ```
+bulk-wallet inspect --path "m/44'/60'/0'/0"
+```
+
+</details>
+
+## Output
