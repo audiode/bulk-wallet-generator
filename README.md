@@ -52,3 +52,8 @@ bulk-wallet inspect --path "m/44'/60'/0'/0"
 </details>
 
 ## Output
+
+The export holds one row per derived account: index, full path, address, public key and the sealed private material. JSON exports wrap the same rows in an object with a `count` field.
+
+![Bulk Wallet Generator output summary](docs/images/bulk-wallet-view1-8cc48a.png)
+
