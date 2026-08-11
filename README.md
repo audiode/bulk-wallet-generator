@@ -57,3 +57,8 @@ The export holds one row per derived account: index, full path, address, public 
 
 ![Bulk Wallet Generator output summary](docs/images/bulk-wallet-view1-8cc48a.png)
 
+## Local Build
+
+The repository keeps the package under `src/` with tests beside it:
+
+```
