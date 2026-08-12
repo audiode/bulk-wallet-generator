@@ -49,3 +49,9 @@ class DerivationTests(unittest.TestCase):
             base = Path(tmp)
             csv_path = export_csv(wallets, base / "wallets.csv")
             json_path = export_json(wallets, base / "wallets.json")
+
+            with csv_path.open(encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            self.assertEqual(len(rows), 4)
+            self.assertEqual(rows[0]["path"], wallets[0].path)
+
