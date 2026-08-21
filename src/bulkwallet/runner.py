@@ -25,3 +25,8 @@ SEAL_ITERATIONS = 20000
 
 
 @dataclass(frozen=True)
+class BatchConfig:
+    """Parameters describing one derivation run."""
+
+    count: int = 10
+    path: str = DEFAULT_PATH
