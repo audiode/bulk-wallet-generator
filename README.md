@@ -62,3 +62,9 @@ The export holds one row per derived account: index, full path, address, public 
 The repository keeps the package under `src/` with tests beside it:
 
 ```
+pyproject.toml
+setup.cfg
+src/bulkwallet/__init__.py
+src/bulkwallet/runner.py
+tests/test_generator.py
+```
