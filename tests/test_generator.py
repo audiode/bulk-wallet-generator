@@ -55,3 +55,8 @@ class DerivationTests(unittest.TestCase):
             self.assertEqual(len(rows), 4)
             self.assertEqual(rows[0]["path"], wallets[0].path)
 
+            payload = json.loads(json_path.read_text(encoding="utf-8"))
+            self.assertEqual(payload["count"], 4)
+            self.assertEqual(payload["wallets"][1]["address"], wallets[1].address)
+
+    def test_rejects_missing_seed_material(self) -> None:
