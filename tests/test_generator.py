@@ -60,3 +60,9 @@ class DerivationTests(unittest.TestCase):
             self.assertEqual(payload["wallets"][1]["address"], wallets[1].address)
 
     def test_rejects_missing_seed_material(self) -> None:
+        with self.assertRaises(ValueError):
+            derive_batch(BatchConfig(count=1))
+
+
+if __name__ == "__main__":
+    unittest.main()
