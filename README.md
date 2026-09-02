@@ -68,3 +68,8 @@ src/bulkwallet/__init__.py
 src/bulkwallet/runner.py
 tests/test_generator.py
 ```
+
+Run the suite and the byte-compile check with the standard library only:
+
+```
+python3 -m unittest discover -s tests -v
