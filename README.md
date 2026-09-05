@@ -73,3 +73,9 @@ Run the suite and the byte-compile check with the standard library only:
 
 ```
 python3 -m unittest discover -s tests -v
+python3 -m compileall -q .
+```
+
+## Limitations
+
+- Derivation is HMAC-SHA512 based and intended for batch bookkeeping; verify against a hardware device before moving funds.
