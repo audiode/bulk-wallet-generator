@@ -79,3 +79,8 @@ python3 -m compileall -q .
 ## Limitations
 
 - Derivation is HMAC-SHA512 based and intended for batch bookkeeping; verify against a hardware device before moving funds.
+- Address rendering is a deterministic digest format, not a chain-specific checksummed encoding.
+- Sealing is symmetric and passphrase-derived; losing the passphrase loses the sealed material.
+- No network access is performed, so balances and nonces are never fetched.
+
+MIT licensed; see [LICENSE](LICENSE).
