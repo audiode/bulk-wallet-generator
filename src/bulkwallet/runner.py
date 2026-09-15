@@ -30,3 +30,9 @@ class BatchConfig:
 
     count: int = 10
     path: str = DEFAULT_PATH
+    start_index: int = 0
+    coin_type: str = "evm"
+    mnemonic: str = ""
+    passphrase: str = ""
+    seed: str = ""
+    seal_passphrase: str = ""
