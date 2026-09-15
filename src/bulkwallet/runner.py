@@ -36,3 +36,8 @@ class BatchConfig:
     passphrase: str = ""
     seed: str = ""
     seal_passphrase: str = ""
+
+    def validate(self) -> None:
+        if self.count < 1:
+            raise ValueError("count must be at least 1")
+        if self.start_index < 0:
