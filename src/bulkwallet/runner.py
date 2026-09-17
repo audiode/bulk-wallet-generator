@@ -41,3 +41,9 @@ class BatchConfig:
         if self.count < 1:
             raise ValueError("count must be at least 1")
         if self.start_index < 0:
+            raise ValueError("start-index must not be negative")
+        if not self.path.startswith("m/"):
+            raise ValueError("path must start with 'm/'")
+        if not self.mnemonic.strip() and not self.seed.strip():
+            raise ValueError("provide either --mnemonic or --seed")
+
