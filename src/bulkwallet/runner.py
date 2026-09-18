@@ -47,3 +47,8 @@ class BatchConfig:
         if not self.mnemonic.strip() and not self.seed.strip():
             raise ValueError("provide either --mnemonic or --seed")
 
+
+@dataclass
+class DerivedWallet:
+    """One derived account ready for export."""
+
