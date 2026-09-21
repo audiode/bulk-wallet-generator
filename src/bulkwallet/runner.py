@@ -52,3 +52,8 @@ class BatchConfig:
 class DerivedWallet:
     """One derived account ready for export."""
 
+    index: int
+    path: str
+    address: str
+    public_key: str
+    private_key: str
