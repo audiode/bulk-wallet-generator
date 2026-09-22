@@ -63,3 +63,8 @@ class DerivedWallet:
         return {
             "index": self.index,
             "path": self.path,
+            "address": self.address,
+            "public_key": self.public_key,
+            "sealed_private_key": self.sealed_private_key,
+        }
+
