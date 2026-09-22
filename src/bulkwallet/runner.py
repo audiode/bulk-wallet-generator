@@ -57,3 +57,9 @@ class DerivedWallet:
     address: str
     public_key: str
     private_key: str
+    sealed_private_key: str = ""
+
+    def public_row(self) -> Dict[str, object]:
+        return {
+            "index": self.index,
+            "path": self.path,
