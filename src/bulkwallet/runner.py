@@ -68,3 +68,8 @@ class DerivedWallet:
             "sealed_private_key": self.sealed_private_key,
         }
 
+
+def _normalise_mnemonic(mnemonic: str) -> bytes:
+    return " ".join(mnemonic.split()).encode("utf-8")
+
+
