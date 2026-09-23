@@ -73,3 +73,9 @@ def _normalise_mnemonic(mnemonic: str) -> bytes:
     return " ".join(mnemonic.split()).encode("utf-8")
 
 
+def _master_seed(config: BatchConfig) -> bytes:
+    """Expand a mnemonic or raw seed into 64 bytes of master entropy."""
+    if config.seed.strip():
+        return hashlib.sha512(config.seed.strip().encode("utf-8")).digest()
+    salt = ("mnemonic" + config.passphrase).encode("utf-8")
+    return hashlib.pbkdf2_hmac(
