@@ -79,3 +79,8 @@ def _master_seed(config: BatchConfig) -> bytes:
         return hashlib.sha512(config.seed.strip().encode("utf-8")).digest()
     salt = ("mnemonic" + config.passphrase).encode("utf-8")
     return hashlib.pbkdf2_hmac(
+        "sha512", _normalise_mnemonic(config.mnemonic), salt, 2048, dklen=64
+    )
+
+
+def _child_key(parent_key: bytes, parent_chain: bytes, index: int) -> tuple[bytes, bytes]:
