@@ -84,3 +84,9 @@ def _master_seed(config: BatchConfig) -> bytes:
 
 
 def _child_key(parent_key: bytes, parent_chain: bytes, index: int) -> tuple[bytes, bytes]:
+    """BIP32-style hardened child derivation over HMAC-SHA512."""
+    data = b"\x00" + parent_key + index.to_bytes(4, "big")
+    digest = hmac.new(parent_chain, data, hashlib.sha512).digest()
+    return digest[:32], digest[32:]
+
+
