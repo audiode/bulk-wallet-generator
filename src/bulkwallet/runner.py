@@ -90,3 +90,8 @@ def _child_key(parent_key: bytes, parent_chain: bytes, index: int) -> tuple[byte
     return digest[:32], digest[32:]
 
 
+def _parse_path(path: str) -> List[int]:
+    parts = [segment for segment in path.strip().split("/") if segment]
+    if not parts or parts[0] != "m":
+        raise ValueError("derivation path must start with 'm'")
+    indices: List[int] = []
