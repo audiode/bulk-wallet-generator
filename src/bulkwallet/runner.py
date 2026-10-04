@@ -95,3 +95,8 @@ def _parse_path(path: str) -> List[int]:
     if not parts or parts[0] != "m":
         raise ValueError("derivation path must start with 'm'")
     indices: List[int] = []
+    for segment in parts[1:]:
+        hardened = segment.endswith("'")
+        raw = segment[:-1] if hardened else segment
+        if not raw.isdigit():
+            raise ValueError(f"invalid path segment: {segment}")
