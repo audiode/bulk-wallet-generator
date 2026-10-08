@@ -100,3 +100,9 @@ def _parse_path(path: str) -> List[int]:
         raw = segment[:-1] if hardened else segment
         if not raw.isdigit():
             raise ValueError(f"invalid path segment: {segment}")
+        value = int(raw)
+        if value >= HARDENED_OFFSET:
+            raise ValueError(f"path segment out of range: {segment}")
+        indices.append(value + HARDENED_OFFSET if hardened else value)
+    return indices
+
