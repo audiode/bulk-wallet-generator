@@ -106,3 +106,8 @@ def _parse_path(path: str) -> List[int]:
         indices.append(value + HARDENED_OFFSET if hardened else value)
     return indices
 
+
+def _derive_once(seed: bytes, path: str) -> tuple[bytes, bytes]:
+    key, chain = seed[:32], seed[32:]
+    for index in _parse_path(path):
+        key, chain = _child_key(key, chain, index)
