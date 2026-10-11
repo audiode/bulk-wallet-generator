@@ -111,3 +111,9 @@ def _derive_once(seed: bytes, path: str) -> tuple[bytes, bytes]:
     key, chain = seed[:32], seed[32:]
     for index in _parse_path(path):
         key, chain = _child_key(key, chain, index)
+    return key, chain
+
+
+def _address_for(public_material: bytes, coin_type: str) -> str:
+    digest = hashlib.sha256(public_material).hexdigest()
+    if coin_type == "evm":
