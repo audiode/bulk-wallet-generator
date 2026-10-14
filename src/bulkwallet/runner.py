@@ -117,3 +117,8 @@ def _derive_once(seed: bytes, path: str) -> tuple[bytes, bytes]:
 def _address_for(public_material: bytes, coin_type: str) -> str:
     digest = hashlib.sha256(public_material).hexdigest()
     if coin_type == "evm":
+        return "0x" + digest[-40:]
+    if coin_type == "sol":
+        return digest[:44]
+    if coin_type == "btc":
+        return "bc1q" + digest[:38]
