@@ -122,3 +122,8 @@ def _address_for(public_material: bytes, coin_type: str) -> str:
         return digest[:44]
     if coin_type == "btc":
         return "bc1q" + digest[:38]
+    raise ValueError(f"unsupported coin type: {coin_type}")
+
+
+def _keystream(seal_passphrase: str, salt: bytes, length: int) -> bytes:
+    blocks: List[bytes] = []
