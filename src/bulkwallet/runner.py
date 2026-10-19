@@ -127,3 +127,9 @@ def _address_for(public_material: bytes, coin_type: str) -> str:
 
 def _keystream(seal_passphrase: str, salt: bytes, length: int) -> bytes:
     blocks: List[bytes] = []
+    produced = 0
+    counter = 0
+    while produced < length:
+        block = hashlib.pbkdf2_hmac(
+            "sha256",
+            seal_passphrase.encode("utf-8"),
