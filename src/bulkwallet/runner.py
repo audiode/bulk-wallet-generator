@@ -138,3 +138,9 @@ def _keystream(seal_passphrase: str, salt: bytes, length: int) -> bytes:
             dklen=32,
         )
         blocks.append(block)
+        produced += len(block)
+        counter += 1
+    return b"".join(blocks)[:length]
+
+
+def _seal(private_hex: str, seal_passphrase: str) -> str:
