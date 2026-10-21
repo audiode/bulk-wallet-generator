@@ -133,3 +133,8 @@ def _keystream(seal_passphrase: str, salt: bytes, length: int) -> bytes:
         block = hashlib.pbkdf2_hmac(
             "sha256",
             seal_passphrase.encode("utf-8"),
+            salt + counter.to_bytes(4, "big"),
+            SEAL_ITERATIONS,
+            dklen=32,
+        )
+        blocks.append(block)
