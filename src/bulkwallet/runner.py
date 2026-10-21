@@ -144,3 +144,8 @@ def _keystream(seal_passphrase: str, salt: bytes, length: int) -> bytes:
 
 
 def _seal(private_hex: str, seal_passphrase: str) -> str:
+    if not seal_passphrase:
+        return ""
+    raw = bytes.fromhex(private_hex)
+    salt = hashlib.sha256((seal_passphrase + private_hex[:8]).encode("utf-8")).digest()[:16]
+    stream = _keystream(seal_passphrase, salt, len(raw))
