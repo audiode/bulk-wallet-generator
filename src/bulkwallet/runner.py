@@ -154,3 +154,9 @@ def _seal(private_hex: str, seal_passphrase: str) -> str:
     return "sealed:" + salt.hex() + ":" + body.hex() + ":" + tag.hex()
 
 
+def derive_batch(config: BatchConfig) -> List[DerivedWallet]:
+    """Derive ``config.count`` wallets starting at ``config.start_index``."""
+    config.validate()
+    seed = _master_seed(config)
+    base_path = config.path.rstrip("/")
+    wallets: List[DerivedWallet] = []
