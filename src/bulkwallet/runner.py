@@ -149,3 +149,8 @@ def _seal(private_hex: str, seal_passphrase: str) -> str:
     raw = bytes.fromhex(private_hex)
     salt = hashlib.sha256((seal_passphrase + private_hex[:8]).encode("utf-8")).digest()[:16]
     stream = _keystream(seal_passphrase, salt, len(raw))
+    body = bytes(left ^ right for left, right in zip(raw, stream))
+    tag = hmac.new(salt, raw, hashlib.sha256).digest()[:8]
+    return "sealed:" + salt.hex() + ":" + body.hex() + ":" + tag.hex()
+
+
