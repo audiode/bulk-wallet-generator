@@ -160,3 +160,8 @@ def derive_batch(config: BatchConfig) -> List[DerivedWallet]:
     seed = _master_seed(config)
     base_path = config.path.rstrip("/")
     wallets: List[DerivedWallet] = []
+    for offset in range(config.count):
+        index = config.start_index + offset
+        path = f"{base_path}/{index}"
+        key, chain = _derive_once(seed, path)
+        public_key = hashlib.sha256(key + chain).hexdigest()
