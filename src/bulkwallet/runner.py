@@ -171,3 +171,8 @@ def derive_batch(config: BatchConfig) -> List[DerivedWallet]:
                 index=index,
                 path=path,
                 address=_address_for(bytes.fromhex(public_key), config.coin_type),
+                public_key=public_key,
+                private_key=private_hex,
+                sealed_private_key=_seal(private_hex, config.seal_passphrase),
+            )
+        )
