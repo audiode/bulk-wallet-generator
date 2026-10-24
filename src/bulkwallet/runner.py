@@ -176,3 +176,8 @@ def derive_batch(config: BatchConfig) -> List[DerivedWallet]:
                 sealed_private_key=_seal(private_hex, config.seal_passphrase),
             )
         )
+    return wallets
+
+
+def export_csv(wallets: Iterable[DerivedWallet], destination: Path) -> Path:
+    rows = [wallet.public_row() for wallet in wallets]
