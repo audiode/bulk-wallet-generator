@@ -181,3 +181,9 @@ def derive_batch(config: BatchConfig) -> List[DerivedWallet]:
 
 def export_csv(wallets: Iterable[DerivedWallet], destination: Path) -> Path:
     rows = [wallet.public_row() for wallet in wallets]
+    fieldnames = ["index", "path", "address", "public_key", "sealed_private_key"]
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        for row in rows:
