@@ -187,3 +187,8 @@ def export_csv(wallets: Iterable[DerivedWallet], destination: Path) -> Path:
         writer = csv.DictWriter(handle, fieldnames=fieldnames)
         writer.writeheader()
         for row in rows:
+            writer.writerow(row)
+    return destination
+
+
+def export_json(wallets: Iterable[DerivedWallet], destination: Path) -> Path:
