@@ -192,3 +192,9 @@ def export_csv(wallets: Iterable[DerivedWallet], destination: Path) -> Path:
 
 
 def export_json(wallets: Iterable[DerivedWallet], destination: Path) -> Path:
+    payload = {
+        "count": 0,
+        "wallets": [],
+    }
+    items = [wallet.public_row() for wallet in wallets]
+    payload["count"] = len(items)
