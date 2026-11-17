@@ -203,3 +203,8 @@ def export_json(wallets: Iterable[DerivedWallet], destination: Path) -> Path:
     destination.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return destination
 
+
+def _summary(wallets: Sequence[DerivedWallet]) -> str:
+    lines = [
+        f"derived {len(wallets)} wallet(s)",
+        f"first path: {wallets[0].path}" if wallets else "no wallets",
