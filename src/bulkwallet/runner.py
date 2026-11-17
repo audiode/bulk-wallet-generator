@@ -198,3 +198,8 @@ def export_json(wallets: Iterable[DerivedWallet], destination: Path) -> Path:
     }
     items = [wallet.public_row() for wallet in wallets]
     payload["count"] = len(items)
+    payload["wallets"] = items
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    return destination
+
