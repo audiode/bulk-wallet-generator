@@ -208,3 +208,9 @@ def _summary(wallets: Sequence[DerivedWallet]) -> str:
     lines = [
         f"derived {len(wallets)} wallet(s)",
         f"first path: {wallets[0].path}" if wallets else "no wallets",
+    ]
+    return "\n".join(lines)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
