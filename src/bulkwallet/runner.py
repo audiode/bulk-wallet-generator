@@ -214,3 +214,8 @@ def _summary(wallets: Sequence[DerivedWallet]) -> str:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
+        prog="bulk-wallet",
+        description="Generate HD wallets in bulk and export them to CSV or JSON.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
