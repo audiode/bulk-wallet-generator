@@ -219,3 +219,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
+    generate = sub.add_parser("generate", help="derive wallets and write an export file")
+    generate.add_argument("--count", type=int, default=10)
+    generate.add_argument("--path", default=DEFAULT_PATH)
+    generate.add_argument("--start-index", type=int, default=0)
+    generate.add_argument("--coin-type", choices=["evm", "btc", "sol"], default="evm")
