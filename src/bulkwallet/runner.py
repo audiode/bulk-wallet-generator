@@ -230,3 +230,8 @@ def build_parser() -> argparse.ArgumentParser:
     generate.add_argument("--seal-passphrase", default="")
     generate.add_argument("--format", choices=["csv", "json"], default="csv")
     generate.add_argument("--output", default="output/wallets.csv")
+
+    inspect = sub.add_parser("inspect", help="validate a derivation path")
+    inspect.add_argument("--path", default=DEFAULT_PATH)
+    return parser
+
