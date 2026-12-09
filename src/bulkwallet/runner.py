@@ -235,3 +235,9 @@ def build_parser() -> argparse.ArgumentParser:
     inspect.add_argument("--path", default=DEFAULT_PATH)
     return parser
 
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    if args.command == "inspect":
