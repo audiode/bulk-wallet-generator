@@ -241,3 +241,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "inspect":
+        indices = _parse_path(args.path)
+        print(f"path segments: {len(indices)}")
+        return 0
+
+    config = BatchConfig(
