@@ -246,3 +246,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     config = BatchConfig(
+        count=args.count,
+        path=args.path,
+        start_index=args.start_index,
+        coin_type=args.coin_type,
+        mnemonic=args.mnemonic,
