@@ -251,3 +251,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         start_index=args.start_index,
         coin_type=args.coin_type,
         mnemonic=args.mnemonic,
+        passphrase=args.passphrase,
+        seed=args.seed,
+        seal_passphrase=args.seal_passphrase,
+    )
+    try:
+        wallets = derive_batch(config)
