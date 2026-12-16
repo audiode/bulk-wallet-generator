@@ -257,3 +257,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     try:
         wallets = derive_batch(config)
+    except ValueError as exc:
+        parser.error(str(exc))
+        return 2
+
+    destination = Path(args.output)
