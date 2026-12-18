@@ -262,3 +262,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
 
     destination = Path(args.output)
+    if args.format == "json":
+        export_json(wallets, destination)
+    else:
+        export_csv(wallets, destination)
+    print(_summary(wallets))
+    print(f"written to {destination}")
