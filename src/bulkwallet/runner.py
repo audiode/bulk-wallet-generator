@@ -268,3 +268,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         export_csv(wallets, destination)
     print(_summary(wallets))
     print(f"written to {destination}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
